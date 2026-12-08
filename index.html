@@ -3,1608 +3,1027 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LexiVN — English-Vietnamese Vocabulary & Grammar Hub</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Inter -->
+  <title>LexiVN — Smart EN–VI Study Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Font Awesome for clean icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
     }
 
-    /* 3D Flashcard Flip Animation */
-    .perspective-1000 {
-      perspective: 1000px;
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 22px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 20;
     }
-    .flip-card-inner {
-      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
-      transform-style: preserve-3d;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
     }
-    .flip-card-inner.flipped {
-      transform: rotateY(180deg);
+    .brand-logo {
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
     }
-    .flip-card-front,
-    .flip-card-back {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-    .flip-card-back {
-      transform: rotateY(180deg);
-    }
+    .brand-title { font-weight: 700; font-size: 17px; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
 
-    /* Subtle custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-track {
+    .nav-list { display: flex; flex-direction: column; gap: 6px; }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
       background: transparent;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .nav-btn:hover { background: #f1f5f9; }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .nav-left { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-btn.active .badge { background: var(--primary); color: #fff; }
+
+    .status-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--warning);
+      display: inline-block;
+    }
+    .status-dot.ready { background: var(--success); }
+
+    /* Main area */
+    .main {
+      margin-left: 260px;
+      flex: 1;
+      padding: 32px 28px 80px;
+      max-width: 960px;
+      width: 100%;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+
+    /* Search */
+    .search-row { display: flex; gap: 10px; }
+    .search-input {
+      flex: 1;
+      padding: 13px 16px;
+      font-size: 16px;
+      font-family: inherit;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 9px; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .chip {
+      background: #f1f5f9;
+      border: 1px solid transparent;
+      color: #334155;
+      padding: 4px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+    /* Alerts */
+    .alert {
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .alert-warning { background: var(--warning-soft); border: 1px solid #fde68a; color: #92400e; }
+    .alert-danger { background: var(--danger-soft); border: 1px solid #fecaca; color: var(--danger); }
+    .alert-success { background: var(--success-soft); border: 1px solid #bbf7d0; color: #166534; }
+
+    /* Dictionary Result */
+    .word-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .word-title { font-size: 28px; font-weight: 700; color: var(--text); }
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; align-items: center; }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .tag-gray { background: #f1f5f9; color: #475569; }
+    .vn-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 18px;
+    }
+    .vn-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .vn-meaning { font-size: 17px; font-weight: 600; color: var(--text); margin-top: 2px; }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      margin: 18px 0 10px;
+    }
+    .def-item {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .def-en { font-weight: 600; color: var(--text); }
+    .def-vi { font-size: 14px; color: var(--primary); margin-top: 2px; }
+    .def-ex {
+      margin-top: 8px;
+      padding-left: 10px;
+      border-left: 2px solid #cbd5e1;
+      font-size: 14px;
+      color: #334155;
+    }
+    .def-ex-vi { font-size: 13px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .mini-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    /* Flashcards */
+    .flashcard-stage {
+      perspective: 1000px;
+      margin: 16px 0;
+    }
+    .flashcard {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      min-height: 230px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .flashcard:hover { border-color: var(--primary); }
+    .fc-word { font-size: 28px; font-weight: 700; }
+    .fc-hint { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .deck-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    /* Quiz */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: all 0.15s;
+    }
+    .quiz-option:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .quiz-option.correct { background: var(--success-soft); border-color: var(--success); color: #166534; font-weight: 600; }
+    .quiz-option.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    /* Grammar & Phrasal */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .grammar-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .formula {
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      margin: 8px 0;
+      color: #1e293b;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Mobile bottom nav */
+    @media (max-width: 820px) {
+      body { flex-direction: column; }
+      .sidebar {
+        position: static;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 14px;
+      }
+      .brand { padding-bottom: 12px; margin-bottom: 10px; }
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .nav-btn { width: auto; white-space: nowrap; padding: 9px 12px; font-size: 13px; }
+      .main { margin-left: 0; padding: 18px 14px 40px; }
+      .search-row { flex-direction: column; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col md:flex-row bg-slate-50 text-slate-900">
+<body>
 
-  <!-- Toast Notification Container (replaces alert/confirm) -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- Desktop Sidebar Navigation -->
-  <aside class="hidden md:flex md:flex-col md:w-64 bg-white border-r border-slate-200 sticky top-0 h-screen shrink-0">
-    <div class="p-6 border-b border-slate-100 flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
-        L
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-logo">L</div>
+        <div>
+          <div class="brand-title">LexiVN</div>
+          <div class="brand-sub">EN–VI Study Hub</div>
+        </div>
       </div>
-      <div>
-        <h1 class="font-extrabold text-lg tracking-tight text-slate-900 leading-none">LexiVN</h1>
-        <p class="text-xs text-slate-500 mt-1">EN–VI Study Hub</p>
-      </div>
-    </div>
 
-    <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto" aria-label="Main Navigation">
-      <button onclick="switchTab('dictionary')" data-tab="dictionary" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all">
-        <i class="fa-solid fa-magnifying-glass w-5 text-center"></i>
-        <span>Smart Dictionary</span>
-      </button>
-      <button onclick="switchTab('deck')" data-tab="deck" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all">
-        <i class="fa-solid fa-layer-group w-5 text-center"></i>
-        <span>My Deck & Flashcards</span>
-        <span id="sidebar-deck-count" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold">0</span>
-      </button>
-      <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all">
-        <i class="fa-solid fa-circle-question w-5 text-center"></i>
-        <span>Vocab Quiz</span>
-      </button>
-      <button onclick="switchTab('grammar')" data-tab="grammar" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all">
-        <i class="fa-solid fa-book-open w-5 text-center"></i>
-        <span>Grammar (A1–C1)</span>
-      </button>
-      <button onclick="switchTab('expressions')" data-tab="expressions" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all">
-        <i class="fa-solid fa-link w-5 text-center"></i>
-        <span>Phrasal & Collocations</span>
-      </button>
-    </nav>
-
-    <div class="p-4 m-4 rounded-2xl bg-brand-50 border border-brand-100">
-      <p class="text-xs font-semibold text-brand-700">Daily Study Tip</p>
-      <p class="text-xs text-slate-600 mt-1 leading-relaxed">Save new words as you read, flip 5 flashcards, and take a quick quiz to lock them in.</p>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-tab="dict" onclick="switchTab('dict')">
+          <span class="nav-left">🔍 Smart Dictionary</span>
+        </button>
+        <button class="nav-btn" data-tab="deck" onclick="switchTab('deck')">
+          <span class="nav-left">🗂️ My Deck & Flashcards</span>
+          <span class="badge" id="deckCount">4</span>
+        </button>
+        <button class="nav-btn" data-tab="quiz" onclick="switchTab('quiz')">
+          <span class="nav-left">❓ Vocab Quiz</span>
+        </button>
+        <button class="nav-btn" data-tab="grammar" onclick="switchTab('grammar')">
+          <span class="nav-left">📘 Grammar (A1–C1)</span>
+        </button>
+        <button class="nav-btn" data-tab="phrasal" onclick="switchTab('phrasal')">
+          <span class="nav-left">🔗 Phrasal & Collocations</span>
+        </button>
+        <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+          <span class="nav-left">⚙️ API Key Settings</span>
+          <span class="status-dot" id="apiStatusDot" title="API Key status"></span>
+        </button>
+      </nav>
     </div>
   </aside>
 
-  <!-- Mobile Top Header -->
-  <header class="md:hidden sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold text-sm">L</div>
-      <span class="font-extrabold text-base tracking-tight">LexiVN</span>
-    </div>
-    <span id="mobile-header-title" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Smart Dictionary</span>
-  </header>
+  <main class="main">
+    <!-- TAB 1: SMART DICTIONARY -->
+    <section id="tab-dict">
+      <div id="missingKeyBanner" class="alert alert-warning hidden">
+        <span>⚠️ Chưa có <strong>Gemini API Key</strong>. Hãy nhập mã miễn phí để kích hoạt tra từ AI.</span>
+        <button class="btn btn-primary btn-sm" onclick="switchTab('settings')">Nhập API Key ngay</button>
+      </div>
 
-  <!-- Main Content Area -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-10">
+      <div class="card">
+        <h1>Smart English–Vietnamese Dictionary</h1>
+        <p class="subtitle">Type any English word or phrase to get IPA, word forms, Oxford/Cambridge-style definitions, Vietnamese meaning, examples, and collocations.</p>
 
-    <!-- ==================== TAB 1: SMART DICTIONARY ==================== -->
-    <section id="tab-dictionary" class="tab-section space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Smart English–Vietnamese Dictionary</h2>
-        <p class="text-sm text-slate-500 mt-1">Type any English word or phrase to get IPA, word forms, Oxford/Cambridge-style definitions, Vietnamese meaning, examples, and collocations.</p>
+        <div class="search-row">
+          <input id="wordInput" class="search-input" type="text" placeholder="Enter an English word or phrase (e.g., benevolence, carry out)..." onkeydown="if(event.key==='Enter') lookupWord()" />
+          <button id="lookupBtn" class="btn btn-primary" onclick="lookupWord()">Look Up</button>
+        </div>
 
-        <form id="lookup-form" class="mt-4 flex flex-col sm:flex-row gap-3">
-          <div class="relative flex-1">
-            <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input
-              id="lookup-input"
-              type="text"
-              placeholder="e.g., resilient, procrastinate, take into account..."
-              class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm sm:text-base transition"
-              autocomplete="off"
-              required
-            />
-          </div>
-          <button
-            id="lookup-btn"
-            type="submit"
-            class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-semibold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2 shrink-0"
-          >
-            <i class="fa-solid fa-sparkles"></i>
-            <span>Look Up</span>
-          </button>
-        </form>
-
-        <!-- Quick Suggestion Chips -->
-        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
-          <span class="text-slate-400 font-medium">Try:</span>
-          <button type="button" onclick="quickLookup('inevitable')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-600 font-medium transition">inevitable</button>
-          <button type="button" onclick="quickLookup('carry out')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-600 font-medium transition">carry out</button>
-          <button type="button" onclick="quickLookup('meticulous')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-600 font-medium transition">meticulous</button>
-          <button type="button" onclick="quickLookup('make a breakthrough')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-600 font-medium transition">make a breakthrough</button>
+        <div class="chips">
+          <span>Try:</span>
+          <button class="chip" onclick="quickSearch('inevitable')">inevitable</button>
+          <button class="chip" onclick="quickSearch('carry out')">carry out</button>
+          <button class="chip" onclick="quickSearch('meticulous')">meticulous</button>
+          <button class="chip" onclick="quickSearch('make a breakthrough')">make a breakthrough</button>
         </div>
       </div>
 
-      <!-- Loading State -->
-      <div id="lookup-loading" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
-        <div class="inline-block w-9 h-9 border-4 border-brand-100 border-t-brand-600 rounded-full animate-spin"></div>
-        <p class="mt-3 text-sm font-semibold text-slate-700">Analyzing word, forms, examples & Vietnamese meaning...</p>
-      </div>
-
-      <!-- Error State -->
-      <div id="lookup-error" class="hidden bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-4 text-sm font-medium"></div>
-
-      <!-- Lookup Result Card -->
-      <div id="lookup-result" class="hidden space-y-5"></div>
+      <div id="dictAlert" class="alert alert-danger hidden"></div>
+      <div id="dictResult" class="card hidden"></div>
     </section>
 
-    <!-- ==================== TAB 2: MY DECK & FLASHCARDS ==================== -->
-    <section id="tab-deck" class="tab-section hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">My Vocabulary & Flashcards</h2>
-          <p class="text-sm text-slate-500 mt-0.5">Review your saved words or flip through interactive flashcards.</p>
+    <!-- TAB 2: FLASHCARDS -->
+    <section id="tab-deck" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h1>My Deck & Flashcards</h1>
+            <p class="subtitle" style="margin-bottom:0;">Bấm vào thẻ để lật xem nghĩa tiếng Việt và ví dụ. Dữ liệu được lưu tự động trên trình duyệt.</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="exportDeck()">Export Backup</button>
+            <button class="btn btn-outline btn-sm" onclick="importDeck()">Import Backup</button>
+          </div>
         </div>
-        <div class="inline-flex rounded-xl bg-slate-200/70 p-1 self-start">
-          <button id="mode-list-btn" onclick="setDeckMode('list')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition">
-            <i class="fa-solid fa-list mr-1.5"></i>Word List
-          </button>
-          <button id="mode-flashcard-btn" onclick="setDeckMode('flashcard')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
-            <i class="fa-solid fa-clone mr-1.5"></i>Flashcards
-          </button>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcardBox" onclick="flipCard()">
+            <div class="fc-word" id="fcFront">inevitable</div>
+            <div class="meta-tags" id="fcMeta" style="justify-content:center;margin-top:8px;"></div>
+            <div id="fcBack" class="hidden" style="margin-top:16px;max-width:560px;"></div>
+            <div class="fc-hint" id="fcHint">Click card to flip • Bấm để lật thẻ</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:10px;">
+          <button class="btn btn-outline" onclick="prevCard()">← Previous</button>
+          <button class="btn btn-primary" onclick="flipCard()">Flip Card</button>
+          <button class="btn btn-outline" onclick="nextCard()">Next →</button>
         </div>
       </div>
 
-      <!-- Word List View -->
-      <div id="deck-list-view" class="space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row gap-3">
-          <div class="relative flex-1">
-            <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-            <input id="deck-search" type="text" oninput="renderDeckList()" placeholder="Search saved words or Vietnamese meaning..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
-          </div>
-          <div class="flex gap-2">
-            <button onclick="setDeckFilter('all')" data-deck-filter="all" class="deck-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white">All</button>
-            <button onclick="setDeckFilter('review')" data-deck-filter="review" class="deck-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Need Review</button>
-            <button onclick="setDeckFilter('mastered')" data-deck-filter="mastered" class="deck-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Mastered</button>
-          </div>
-        </div>
-
-        <div id="deck-items-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <!-- Flashcard View -->
-      <div id="deck-flashcard-view" class="hidden space-y-5">
-        <div class="flex items-center justify-between text-sm text-slate-500">
-          <span id="fc-progress" class="font-semibold">Card 1 of 4</span>
-          <div class="flex items-center gap-2">
-            <button onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
-              <i class="fa-solid fa-shuffle mr-1"></i>Shuffle
-            </button>
-          </div>
-        </div>
-
-        <!-- 3D Flip Card -->
-        <div class="perspective-1000 w-full max-w-xl mx-auto">
-          <div id="flashcard-inner" onclick="flipFlashcard()" class="flip-card-inner relative w-full min-h-[340px] cursor-pointer">
-            <!-- Front -->
-            <div class="flip-card-front absolute inset-0 bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center">
-              <span id="fc-status-badge" class="absolute top-5 right-5 text-xs font-semibold px-2.5 py-1 rounded-full"></span>
-              <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 mb-2">Tap card to flip</span>
-              <h3 id="fc-front-word" class="text-3xl sm:text-4xl font-extrabold text-slate-900"></h3>
-              <p id="fc-front-ipa" class="text-base text-slate-500 mt-2 font-mono"></p>
-              <button type="button" onclick="event.stopPropagation(); speakCurrentFlashcard()" class="mt-5 px-4 py-2 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-sm font-semibold transition">
-                <i class="fa-solid fa-volume-high mr-1.5"></i>Listen
-              </button>
-            </div>
-
-            <!-- Back -->
-            <div class="flip-card-back absolute inset-0 bg-gradient-to-br from-brand-600 to-indigo-700 text-white rounded-3xl shadow-md p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span id="fc-back-pos" class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-lg"></span>
-                  <span class="text-xs text-indigo-100">Tap to flip back</span>
-                </div>
-                <p id="fc-back-vn" class="text-xl sm:text-2xl font-bold mt-4"></p>
-                <p id="fc-back-def" class="text-sm text-indigo-100 mt-2 leading-relaxed"></p>
-              </div>
-              <div class="mt-4 pt-4 border-t border-white/20">
-                <p class="text-xs uppercase tracking-wider text-indigo-200 font-semibold">Example</p>
-                <p id="fc-back-example" class="text-sm mt-1 italic"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Flashcard Controls -->
-        <div class="max-w-xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <button onclick="prevFlashcard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-700">
-            <i class="fa-solid fa-arrow-left mr-1.5"></i>Prev
-          </button>
-          <div class="flex gap-2">
-            <button onclick="markFlashcardStatus('review')" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-sm font-semibold transition">
-              <i class="fa-solid fa-rotate-right mr-1.5"></i>Need Review
-            </button>
-            <button onclick="markFlashcardStatus('mastered')" class="px-4 py-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-sm font-semibold transition">
-              <i class="fa-solid fa-check mr-1.5"></i>Mastered
-            </button>
-          </div>
-          <button onclick="nextFlashcard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-700">
-            Next<i class="fa-solid fa-arrow-right ml-1.5"></i>
-          </button>
-        </div>
+      <div class="card">
+        <h2 style="font-size:17px;margin-bottom:12px;">Saved Words List</h2>
+        <div id="deckList"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: VOCAB QUIZ ==================== -->
-    <section id="tab-quiz" class="tab-section hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Vocabulary Revision Quiz</h2>
-          <p class="text-sm text-slate-500 mt-1">Auto-generated from your saved deck (or starter B1–C1 words if your deck has fewer than 4 words).</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <select id="quiz-type-select" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500">
-            <option value="mixed">Mixed Mode</option>
-            <option value="en-vn">English → Vietnamese</option>
-            <option value="def-word">Definition → Word</option>
-          </select>
-          <button onclick="startVocabQuiz()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
-            <i class="fa-solid fa-play mr-1.5"></i>Start New Quiz
-          </button>
-        </div>
-      </div>
-
-      <div id="quiz-container" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <div class="text-center py-8">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl mb-3">
-            <i class="fa-solid fa-graduation-cap"></i>
+    <!-- TAB 3: QUIZ -->
+    <section id="tab-quiz" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h1>Vocabulary Quiz</h1>
+            <p class="subtitle" style="margin-bottom:0;">Ôn tập trắc nghiệm từ bộ Flashcards đã lưu của bạn.</p>
           </div>
-          <h3 class="text-lg font-bold text-slate-900">Ready to test your memory?</h3>
-          <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Choose a quiz mode above and click <strong>Start New Quiz</strong> to practice with instant explanations.</p>
+          <button class="btn btn-primary btn-sm" onclick="generateQuiz()">New Question</button>
         </div>
+        <div id="quizArea"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: GRAMMAR (A1 TO C1) ==================== -->
-    <section id="tab-grammar" class="tab-section hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">English Grammar (A1 → C1)</h2>
-          <p class="text-sm text-slate-500 mt-0.5">Clear rules, Vietnamese notes, examples, and AI-generated practice quizzes.</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="filterGrammar('all')" data-grammar-level="all" class="grammar-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white">All Levels</button>
-          <button onclick="filterGrammar('A1-A2')" data-grammar-level="A1-A2" class="grammar-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Beginner (A1–A2)</button>
-          <button onclick="filterGrammar('B1-B2')" data-grammar-level="B1-B2" class="grammar-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Intermediate (B1–B2)</button>
-          <button onclick="filterGrammar('C1')" data-grammar-level="C1" class="grammar-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Advanced (C1)</button>
-        </div>
+    <!-- TAB 4: GRAMMAR -->
+    <section id="tab-grammar" class="hidden">
+      <div class="card">
+        <h1>Grammar Reference (A1 – C1)</h1>
+        <p class="subtitle">Tổng hợp cấu trúc ngữ pháp trọng tâm từ cơ bản đến nâng cao kèm công thức và ví dụ.</p>
+        <div class="filter-bar" id="grammarFilters"></div>
+        <div id="grammarList"></div>
       </div>
-
-      <!-- Grammar Topic Grid -->
-      <div id="grammar-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-      <!-- Selected Grammar Detail Panel -->
-      <div id="grammar-detail" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5"></div>
     </section>
 
-    <!-- ==================== TAB 5: PHRASAL VERBS & COLLOCATIONS ==================== -->
-    <section id="tab-expressions" class="tab-section hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Phrasal Verbs & Collocations</h2>
-        <p class="text-sm text-slate-500 mt-1">Search our curated high-frequency library or ask AI about any phrasal verb / collocation and save it to your flashcards.</p>
-
-        <!-- AI Lookup Box for Expressions -->
-        <form id="expr-ai-form" class="mt-4 flex flex-col sm:flex-row gap-3">
-          <input
-            id="expr-ai-input"
-            type="text"
-            placeholder="Ask AI about any phrasal verb or collocation (e.g., 'put up with', 'heavy rain')..."
-            class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
-            required
-          />
-          <button id="expr-ai-btn" type="submit" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition shrink-0">
-            <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Ask AI
-          </button>
-        </form>
-
-        <div id="expr-ai-loading" class="hidden mt-4 text-sm text-brand-600 font-medium flex items-center gap-2">
-          <span class="inline-block w-4 h-4 border-2 border-brand-200 border-t-brand-600 rounded-full animate-spin"></span>
-          Looking up expression with Gemini...
-        </div>
-        <div id="expr-ai-result" class="hidden mt-4"></div>
+    <!-- TAB 5: PHRASAL & COLLOCATIONS -->
+    <section id="tab-phrasal" class="hidden">
+      <div class="card">
+        <h1>Phrasal Verbs & Collocations</h1>
+        <p class="subtitle">Các cụm động từ và cụm từ cố định thường gặp trong giao tiếp & IELTS/TOEIC.</p>
+        <div id="phrasalList"></div>
       </div>
-
-      <!-- Curated Library Filter & Search -->
-      <div class="flex flex-col sm:flex-row gap-3">
-        <div class="relative flex-1">
-          <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-          <input id="expr-search" type="text" oninput="renderExpressions()" placeholder="Filter library by English or Vietnamese..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
-        </div>
-        <div class="flex gap-2">
-          <button onclick="setExprFilter('all')" data-expr-filter="all" class="expr-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white">All</button>
-          <button onclick="setExprFilter('phrasal')" data-expr-filter="phrasal" class="expr-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600">Phrasal Verbs</button>
-          <button onclick="setExprFilter('collocation')" data-expr-filter="collocation" class="expr-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600">Collocations</button>
-        </div>
-      </div>
-
-      <div id="expr-library-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
+    <!-- TAB 6: SETTINGS -->
+    <section id="tab-settings" class="hidden">
+      <div class="card">
+        <h1>API Key Settings</h1>
+        <p class="subtitle">Kết nối miễn phí với Google Gemini để tra từ điển thông minh không giới hạn.</p>
+
+        <div id="settingsAlert" class="alert hidden"></div>
+
+        <label style="display:block;font-weight:600;font-size:14px;margin-bottom:8px;">Google Gemini API Key</label>
+        <div class="search-row" style="margin-bottom:14px;">
+          <input id="apiKeyInput" class="search-input" type="password" placeholder="Paste your API key here (e.g., AQ.Ab8... or AIza...)" />
+          <button id="saveKeyBtn" class="btn btn-primary" onclick="saveAndTestApiKey()">Save & Test Key</button>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+          <button class="btn btn-outline btn-sm" onclick="toggleKeyVisibility()">👁️ Show / Hide Key</button>
+          <button class="btn btn-outline btn-sm" onclick="clearApiKey()">🗑️ Remove Key</button>
+        </div>
+
+        <div class="mini-box">
+          <strong>Hướng dẫn nhanh:</strong>
+          <ul style="margin-left:18px;margin-top:6px;color:#334155;font-size:13px;">
+            <li>Lấy key miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</li>
+            <li>Key chỉ được lưu cục bộ trong trình duyệt này (<code>localStorage</code>), không gửi đi bất kỳ máy chủ trung gian nào.</li>
+            <li>Nếu dùng thêm trên điện thoại, bạn chỉ cần mở link web trên điện thoại và dán lại key này một lần.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Mobile Bottom Navigation Bar -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-2 py-1.5 flex justify-around items-center shadow-[0_-2px_10px_rgba(0,0,0,0.04)]" aria-label="Mobile Navigation">
-    <button onclick="switchTab('dictionary')" data-tab="dictionary" class="mobile-nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold">
-      <i class="fa-solid fa-magnifying-glass text-base"></i>
-      <span>Dictionary</span>
-    </button>
-    <button onclick="switchTab('deck')" data-tab="deck" class="mobile-nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold">
-      <i class="fa-solid fa-layer-group text-base"></i>
-      <span>Deck</span>
-    </button>
-    <button onclick="switchTab('quiz')" data-tab="quiz" class="mobile-nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold">
-      <i class="fa-solid fa-circle-question text-base"></i>
-      <span>Quiz</span>
-    </button>
-    <button onclick="switchTab('grammar')" data-tab="grammar" class="mobile-nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold">
-      <i class="fa-solid fa-book-open text-base"></i>
-      <span>Grammar</span>
-    </button>
-    <button onclick="switchTab('expressions')" data-tab="expressions" class="mobile-nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold">
-      <i class="fa-solid fa-link text-base"></i>
-      <span>Phrasal</span>
-    </button>
-  </nav>
-
   <script>
-    // =========================================================================
-    // 1. CONFIGURATION & GEMINI API HELPER (with Exponential Backoff)
-    // =========================================================================
-    const apiKey = ""; // Provided automatically by the runtime environment
-    const GEMINI_MODEL = "gemini-3-flash-preview";
+    const STORAGE_KEY_API = 'lexivn_gemini_api_key';
+    const STORAGE_KEY_DECK = 'lexivn_flashcards_v1';
 
-    /**
-     * Calls Gemini generateContent API with structured JSON output and exponential backoff.
-     */
-    async function callGeminiJSON(prompt, responseSchema, systemInstruction = "") {
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
-      const payload = {
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: responseSchema
-        }
-      };
-      if (systemInstruction) {
-        payload.systemInstruction = { parts: [{ text: systemInstruction }] };
-      }
-
-      const delays = [1000, 2000, 4000, 8000];
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-
-          if (!response.ok) {
-            if (attempt < delays.length && (response.status === 429 || response.status >= 500)) {
-              await new Promise(r => setTimeout(r, delays[attempt]));
-              continue;
-            }
-            throw new Error(`API error (${response.status})`);
-          }
-
-          const result = await response.json();
-          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!text) throw new Error("Empty response from AI.");
-          return JSON.parse(text);
-        } catch (err) {
-          if (attempt < delays.length) {
-            await new Promise(r => setTimeout(r, delays[attempt]));
-          } else {
-            throw err;
-          }
-        }
-      }
-    }
-
-    // =========================================================================
-    // 2. STARTER DATA & LOCALSTORAGE STATE
-    // =========================================================================
-    const STORAGE_KEY = "lexivn_vocab_deck_v1";
-
-    const STARTER_WORDS = [
+    const DEFAULT_DECK = [
       {
-        id: "starter-1",
-        word: "resilient",
-        ipa: "/rɪˈzɪliənt/",
-        partsOfSpeech: ["adjective"],
-        definition: "Able to recover quickly from difficult conditions, setbacks, or changes.",
-        vietnameseMeaning: "kiên cường, có khả năng phục hồi nhanh",
-        examples: [
-          { en: "Children are often more resilient than adults realize.", vi: "Trẻ em thường kiên cường hơn người lớn nghĩ." },
-          { en: "A resilient economy can withstand global shocks.", vi: "Một nền kinh tế vững vàng có thể chịu được các cú sốc toàn cầu." }
-        ],
-        collocations: ["highly resilient", "resilient economy", "emotionally resilient"],
-        phrasalVerbs: ["bounce back"],
-        status: "review"
+        word: 'inevitable',
+        ipa: '/ɪnˈev.ɪ.tə.bəl/',
+        partOfSpeech: 'adjective (C1)',
+        vietnameseMeaning: 'không thể tránh khỏi, chắc chắn xảy ra',
+        definition: 'Certain to happen and unable to be avoided or prevented.',
+        example: 'With more cars on the road, traffic congestion is inevitable.'
       },
       {
-        id: "starter-2",
-        word: "procrastinate",
-        ipa: "/prəˈkræstɪneɪt/",
-        partsOfSpeech: ["verb"],
-        definition: "To delay or postpone doing something that you should do, usually because you do not want to do it.",
-        vietnameseMeaning: "trì hoãn, chần chừ",
-        examples: [
-          { en: "I always procrastinate when I have to write a long report.", vi: "Tôi luôn trì hoãn mỗi khi phải viết một báo cáo dài." },
-          { en: "Stop procrastinating and start revising for your exam.", vi: "Đừng chần chừ nữa mà hãy bắt đầu ôn thi đi." }
-        ],
-        collocations: ["tend to procrastinate", "stop procrastinating"],
-        phrasalVerbs: ["put off"],
-        status: "review"
+        word: 'carry out',
+        ipa: '/ˈkær.i aʊt/',
+        partOfSpeech: 'phrasal verb (B1)',
+        vietnameseMeaning: 'tiến hành, thực hiện (nghiên cứu, kế hoạch)',
+        definition: 'To do or complete something, especially that you have said you would do or that you have been told to do.',
+        example: 'Scientists are carrying out tests to confirm the hypothesis.'
       },
       {
-        id: "starter-3",
-        word: "inevitable",
-        ipa: "/ɪnˈevɪtəbl/",
-        partsOfSpeech: ["adjective"],
-        definition: "Certain to happen and impossible to avoid or prevent.",
-        vietnameseMeaning: "không thể tránh khỏi, tất yếu",
-        examples: [
-          { en: "With so many cars on the road, traffic jams are inevitable.", vi: "Với quá nhiều xe trên đường, tắc đường là điều không thể tránh khỏi." },
-          { en: "Change is an inevitable part of growing up.", vi: "Thay đổi là một phần tất yếu của quá trình trưởng thành." }
-        ],
-        collocations: ["inevitable consequence", "seem inevitable", "inevitable outcome"],
-        phrasalVerbs: ["come about"],
-        status: "mastered"
+        word: 'meticulous',
+        ipa: '/məˈtɪk.jə.ləs/',
+        partOfSpeech: 'adjective (C1)',
+        vietnameseMeaning: 'tỉ mỉ, kỹ lưỡng đến từng chi tiết',
+        definition: 'Very careful and with great attention to every detail.',
+        example: 'She kept meticulous records of every business expense.'
       },
       {
-        id: "starter-4",
-        word: "meticulous",
-        ipa: "/məˈtɪkjələs/",
-        partsOfSpeech: ["adjective"],
-        definition: "Paying careful attention to every small detail; very thorough and precise.",
-        vietnameseMeaning: "tỉ mỉ, kỹ lưỡng, cẩn trọng từng chi tiết",
-        examples: [
-          { en: "She is meticulous about keeping her study notes organized.", vi: "Cô ấy rất tỉ mỉ trong việc sắp xếp ghi chú học tập." },
-          { en: "The project required meticulous planning.", vi: "Dự án đòi hỏi sự lập kế hoạch vô cùng kỹ lưỡng." }
-        ],
-        collocations: ["meticulous planning", "meticulous attention to detail"],
-        phrasalVerbs: ["go over", "check out"],
-        status: "review"
+        word: 'make a breakthrough',
+        ipa: '/meɪk ə ˈbreɪk.θruː/',
+        partOfSpeech: 'collocation (B2)',
+        vietnameseMeaning: 'tạo ra bước đột phá quan trọng',
+        definition: 'To make an important discovery or sudden advance, especially after trying for a long time.',
+        example: 'Researchers hope to make a breakthrough in clean energy storage.'
       }
     ];
 
-    let vocabDeck = [];
-    let currentLookupData = null;
-    let currentDeckMode = "list";
-    let currentDeckFilter = "all";
-    let flashcardIndex = 0;
+    const GRAMMAR_DATA = [
+      { level: 'A1', title: 'Present Simple (Thì Hiện tại đơn)', formula: 'S + V(s/es) + O', desc: 'Diễn tả thói quen hàng ngày, sự thật hiển nhiên hoặc lịch trình cố định.', example: 'Water boils at 100 degrees Celsius.' },
+      { level: 'A2', title: 'Present Perfect (Thì Hiện tại hoàn thành)', formula: 'S + have/has + V3/ed', desc: 'Hành động xảy ra trong quá khứ nhưng còn kết quả ở hiện tại hoặc chưa rõ thời điểm.', example: 'I have lived in Ho Chi Minh City for five years.' },
+      { level: 'B1', title: 'First & Second Conditionals (Câu điều kiện loại 1 & 2)', formula: 'If + S + V(past), S + would + V(inf)', desc: 'Loại 1 diễn tả điều có thể xảy ra ở hiện tại/tương lai; Loại 2 giả định trái với hiện tại.', example: 'If I had more free time, I would learn another language.' },
+      { level: 'B2', title: 'Passive Voice with Modals (Bị động với động từ khuyết thiếu)', formula: 'S + can/must/should + be + V3/ed', desc: 'Nhấn mạnh đối tượng chịu tác động khi dùng động từ khuyết thiếu.', example: 'All applications must be submitted before Friday.' },
+      { level: 'C1', title: 'Inversion with Negative Adverbials (Đảo ngữ với trạng từ phủ định)', formula: 'Never / Seldom / Not only + Aux + S + V', desc: 'Dùng trong văn phong trang trọng hoặc học thuật để nhấn mạnh ý.', example: 'Not only did she finish the project early, but she also exceeded all targets.' }
+    ];
+
+    const PHRASAL_DATA = [
+      { phrase: 'come up with', type: 'Phrasal Verb', meaning: 'nghĩ ra, nảy ra (ý tưởng, giải pháp)', example: 'We need to come up with a better marketing strategy.' },
+      { phrase: 'put off', type: 'Phrasal Verb', meaning: 'trì hoãn, dời lại', example: 'Never put off until tomorrow what you can do today.' },
+      { phrase: 'take into account', type: 'Collocation', meaning: 'xem xét, cân nhắc đến yếu tố nào đó', example: 'You should take the weather into account when planning your trip.' },
+      { phrase: 'play a crucial role in', type: 'Collocation', meaning: 'đóng vai trò then chốt trong việc gì', example: 'Vocabulary plays a crucial role in reading comprehension.' },
+      { phrase: 'pose a threat to', type: 'Collocation', meaning: 'gây ra mối đe dọa đối với', example: 'Plastic pollution poses a serious threat to marine ecosystems.' },
+      { phrase: 'look into', type: 'Phrasal Verb', meaning: 'điều tra, xem xét kỹ vấn đề', example: 'The IT team is looking into the server connection issue.' }
+    ];
+
+    let deck = JSON.parse(localStorage.getItem(STORAGE_KEY_DECK) || 'null') || DEFAULT_DECK;
+    let currentCardIndex = 0;
     let isFlipped = false;
+    let lastLookupData = null;
 
-    function loadDeck() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          vocabDeck = [...STARTER_WORDS];
-          saveDeck();
-        } else {
-          const parsed = JSON.parse(raw);
-          vocabDeck = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...STARTER_WORDS];
-        }
-      } catch {
-        vocabDeck = [...STARTER_WORDS];
+    function getApiKey() {
+      return (localStorage.getItem(STORAGE_KEY_API) || '').trim();
+    }
+
+    function updateApiStatusUI() {
+      const key = getApiKey();
+      const dot = document.getElementById('apiStatusDot');
+      const banner = document.getElementById('missingKeyBanner');
+      if (key) {
+        dot.classList.add('ready');
+        banner.classList.add('hidden');
+      } else {
+        dot.classList.remove('ready');
+        banner.classList.remove('hidden');
       }
-      updateDeckCounters();
+      document.getElementById('apiKeyInput').value = key;
     }
 
-    function saveDeck() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(vocabDeck));
-      } catch (e) {
-        showToast("Could not save to browser storage.", "error");
-      }
-      updateDeckCounters();
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      ['dict', 'deck', 'quiz', 'grammar', 'phrasal', 'settings'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden', id !== tabName);
+      });
+      if (tabName === 'deck') renderDeck();
+      if (tabName === 'quiz') generateQuiz();
     }
 
-    function updateDeckCounters() {
-      const badge = document.getElementById("sidebar-deck-count");
-      if (badge) badge.textContent = vocabDeck.length;
-    }
-
-    // =========================================================================
-    // 3. UI UTILITIES (Toast, Speech, Escaping, Tab Switching)
-    // =========================================================================
-    function escapeHTML(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    function showToast(message, type = "success") {
-      const container = document.getElementById("toast-container");
-      const toast = document.createElement("div");
-      const colors = type === "error"
-        ? "bg-rose-600 text-white"
-        : type === "info"
-        ? "bg-slate-800 text-white"
-        : "bg-emerald-600 text-white";
-      toast.className = `${colors} px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 pointer-events-auto transition-all duration-300`;
-      toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${escapeHTML(message)}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.classList.add("opacity-0", "translate-y-1");
-        setTimeout(() => toast.remove(), 300);
-      }, 2600);
+    function quickSearch(word) {
+      document.getElementById('wordInput').value = word;
+      lookupWord();
     }
 
     function speakText(text) {
-      if (!("speechSynthesis" in window)) {
-        showToast("Your browser does not support text-to-speech.", "error");
-        return;
-      }
+      if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "en-US";
-      utterance.rate = 0.95;
-      window.speechSynthesis.speak(utterance);
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
     }
 
-    const TAB_TITLES = {
-      dictionary: "Smart Dictionary",
-      deck: "My Deck & Flashcards",
-      quiz: "Vocab Quiz",
-      grammar: "Grammar (A1–C1)",
-      expressions: "Phrasal & Collocations"
-    };
+    async function callGemini(promptText, apiKey) {
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+      let lastErr = '';
 
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
-      const target = document.getElementById(`tab-${tabId}`);
-      if (target) target.classList.remove("hidden");
+      for (const model of models) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: {
+              temperature: 0.2,
+              responseMimeType: 'application/json'
+            }
+          })
+        });
 
-      // Desktop nav styles
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        const active = btn.dataset.tab === tabId;
-        btn.className = active
-          ? "nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-brand-50 text-brand-700"
-          : "nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900";
-      });
-
-      // Mobile nav styles
-      document.querySelectorAll(".mobile-nav-btn").forEach(btn => {
-        const active = btn.dataset.tab === tabId;
-        btn.className = active
-          ? "mobile-nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold text-brand-600"
-          : "mobile-nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold text-slate-500";
-      });
-
-      const mobileTitle = document.getElementById("mobile-header-title");
-      if (mobileTitle) mobileTitle.textContent = TAB_TITLES[tabId] || "LexiVN";
-
-      if (tabId === "deck") {
-        renderDeckList();
-        renderFlashcard();
+        const data = await res.json();
+        if (res.ok && data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
+          const raw = data.candidates[0].content.parts[0].text.trim();
+          const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+          return JSON.parse(cleaned);
+        }
+        lastErr = data?.error?.message || `HTTP ${res.status}`;
+        if (res.status === 400 || res.status === 403) break;
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      throw new Error(lastErr || 'Unable to connect to Gemini API');
     }
 
-    // =========================================================================
-    // 4. SMART DICTIONARY LOOKUP
-    // =========================================================================
-    const DICTIONARY_SCHEMA = {
-      type: "OBJECT",
-      properties: {
-        word: { type: "STRING" },
-        ipa: { type: "STRING" },
-        partsOfSpeech: { type: "ARRAY", items: { type: "STRING" } },
-        definition: { type: "STRING" },
-        vietnameseMeaning: { type: "STRING" },
-        examples: {
-          type: "ARRAY",
-          items: {
-            type: "OBJECT",
-            properties: {
-              en: { type: "STRING" },
-              vi: { type: "STRING" }
-            },
-            required: ["en", "vi"]
-          }
-        },
-        collocations: { type: "ARRAY", items: { type: "STRING" } },
-        phrasalVerbs: { type: "ARRAY", items: { type: "STRING" } }
-      },
-      required: ["word", "ipa", "partsOfSpeech", "definition", "vietnameseMeaning", "examples", "collocations", "phrasalVerbs"]
-    };
+    async function lookupWord() {
+      const word = document.getElementById('wordInput').value.trim();
+      if (!word) return;
 
-    document.getElementById("lookup-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const word = document.getElementById("lookup-input").value.trim();
-      if (word) performLookup(word);
-    });
+      const apiKey = getApiKey();
+      const alertEl = document.getElementById('dictAlert');
+      const resultEl = document.getElementById('dictResult');
+      const btn = document.getElementById('lookupBtn');
 
-    function quickLookup(word) {
-      document.getElementById("lookup-input").value = word;
-      performLookup(word);
-    }
+      alertEl.classList.add('hidden');
 
-    async function performLookup(query) {
-      const loadingEl = document.getElementById("lookup-loading");
-      const errorEl = document.getElementById("lookup-error");
-      const resultEl = document.getElementById("lookup-result");
-      const btn = document.getElementById("lookup-btn");
+      if (!apiKey) {
+        alertEl.innerHTML = '<span>⚠️ Bạn chưa nhập <strong>Gemini API Key</strong>. Vui lòng nhập key miễn phí để tra từ.</span><button class="btn btn-primary btn-sm" onclick="switchTab(\'settings\')">Mở API Key Settings</button>';
+        alertEl.classList.remove('hidden');
+        return;
+      }
 
-      loadingEl.classList.remove("hidden");
-      errorEl.classList.add("hidden");
-      resultEl.classList.add("hidden");
       btn.disabled = true;
-      btn.classList.add("opacity-70");
+      btn.textContent = 'Looking up...';
+      resultEl.classList.add('hidden');
+
+      const prompt = `You are an expert Oxford/Cambridge English–Vietnamese lexicographer. Analyze the English word or phrase: "${word}".
+Return ONLY valid JSON with this exact schema:
+{
+  "word": "headword",
+  "ipa": "/UK and US IPA/",
+  "partOfSpeech": "e.g. noun, verb, adjective, phrasal verb, idiom",
+  "cefrLevel": "A1, A2, B1, B2, C1, or C2",
+  "vietnameseMeaning": "concise natural Vietnamese meanings",
+  "wordForms": ["noun: ...", "verb: ...", "adj: ..."],
+  "definitions": [
+    {
+      "en": "clear Oxford/Cambridge-style English definition",
+      "vi": "Vietnamese translation of this sense",
+      "exampleEn": "natural English example sentence",
+      "exampleVi": "Vietnamese translation of the example"
+    }
+  ],
+  "collocations": ["collocation 1 (nghĩa tiếng Việt)", "collocation 2 (nghĩa tiếng Việt)"],
+  "synonyms": ["syn1", "syn2"]
+}`;
 
       try {
-        const prompt = `Provide a learner-friendly English-Vietnamese dictionary entry for the English word or phrase: "${query}".
-Include:
-- Exact word/phrase
-- IPA pronunciation
-- Parts of speech / word forms (e.g., noun, verb, adjective)
-- Clear, simple English definition in Oxford/Cambridge/Longman learner dictionary style
-- Accurate, natural Vietnamese meaning
-- 2 to 3 natural example sentences with Vietnamese translations
-- 3 to 5 common collocations
-- 2 to 4 related phrasal verbs (or empty array if none apply)`;
-
-        const data = await callGeminiJSON(
-          prompt,
-          DICTIONARY_SCHEMA,
-          "You are an expert English-Vietnamese lexicographer following Oxford, Cambridge, and Longman learner dictionary standards."
-        );
-
-        currentLookupData = data;
-        renderLookupResult(data);
-        resultEl.classList.remove("hidden");
+        const info = await callGemini(prompt, apiKey);
+        lastLookupData = info;
+        renderDictResult(info);
       } catch (err) {
-        errorEl.textContent = "Sorry, we couldn't look up that word right now. Please check your connection and try again.";
-        errorEl.classList.remove("hidden");
+        alertEl.textContent = `Lỗi tra từ: ${err.message}. Hãy kiểm tra lại kết nối mạng hoặc mã API key trong mục API Key Settings.`;
+        alertEl.classList.remove('hidden');
       } finally {
-        loadingEl.classList.add("hidden");
         btn.disabled = false;
-        btn.classList.remove("opacity-70");
+        btn.textContent = 'Look Up';
       }
     }
 
-    function renderLookupResult(data) {
-      const container = document.getElementById("lookup-result");
-      const encoded = encodeURIComponent(data.word.toLowerCase().trim());
-      const slug = encodeURIComponent(data.word.toLowerCase().trim().replace(/\s+/g, "-"));
-      const alreadySaved = vocabDeck.some(item => item.word.toLowerCase() === data.word.toLowerCase());
+    function renderDictResult(info) {
+      const resultEl = document.getElementById('dictResult');
+      const defsHtml = (info.definitions || []).map((d, i) => `
+        <div class="def-item">
+          <div class="def-en">${i + 1}. ${escapeHtml(d.en)}</div>
+          <div class="def-vi">→ ${escapeHtml(d.vi)}</div>
+          ${d.exampleEn ? `<div class="def-ex">"${escapeHtml(d.exampleEn)}"<div class="def-ex-vi">${escapeHtml(d.exampleVi || '')}</div></div>` : ''}
+        </div>
+      `).join('');
 
-      const posBadges = (data.partsOfSpeech || [])
-        .map(p => `<span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wide">${escapeHTML(p)}</span>`)
-        .join("");
+      const formsHtml = (info.wordForms || []).length
+        ? (info.wordForms.map(f => `<span class="tag tag-gray">${escapeHtml(f)}</span>`).join(' '))
+        : '<span style="color:var(--muted)">N/A</span>';
 
-      const examplesHTML = (data.examples || []).map(ex => `
-        <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-          <div class="flex items-start justify-between gap-2">
-            <p class="text-sm font-medium text-slate-900">${escapeHTML(ex.en)}</p>
-            <button type="button" onclick="speakText(${JSON.stringify(ex.en).replace(/"/g, '&quot;')})" class="text-slate-400 hover:text-brand-600 shrink-0 p-1" title="Listen to example">
-              <i class="fa-solid fa-volume-high text-xs"></i>
-            </button>
-          </div>
-          <p class="text-xs text-slate-500 mt-1">${escapeHTML(ex.vi)}</p>
-        </li>
-      `).join("");
+      const collocsHtml = (info.collocations || []).length
+        ? `<ul style="margin-left:18px;">${info.collocations.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>`
+        : '<span style="color:var(--muted)">N/A</span>';
 
-      const collocationsHTML = (data.collocations && data.collocations.length)
-        ? data.collocations.map(c => `<button type="button" onclick="quickLookup(${JSON.stringify(c).replace(/"/g, '&quot;')})" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">${escapeHTML(c)}</button>`).join("")
-        : `<span class="text-xs text-slate-400">No common collocations listed.</span>`;
+      const synsHtml = (info.synonyms || []).length
+        ? info.synonyms.map(s => `<button class="chip" onclick="quickSearch('${escapeAttr(s)}')">${escapeHtml(s)}</button>`).join(' ')
+        : '<span style="color:var(--muted)">N/A</span>';
 
-      const phrasalHTML = (data.phrasalVerbs && data.phrasalVerbs.length)
-        ? data.phrasalVerbs.map(p => `<button type="button" onclick="quickLookup(${JSON.stringify(p).replace(/"/g, '&quot;')})" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition">${escapeHTML(p)}</button>`).join("")
-        : `<span class="text-xs text-slate-400">No related phrasal verbs listed.</span>`;
-
-      container.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
-          <!-- Header Row -->
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-100 pb-5">
-            <div>
-              <div class="flex flex-wrap items-center gap-3">
-                <h3 class="text-3xl font-extrabold text-slate-900">${escapeHTML(data.word)}</h3>
-                <span class="text-sm font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">${escapeHTML(data.ipa || "")}</span>
-                <button type="button" onclick="speakText(${JSON.stringify(data.word).replace(/"/g, '&quot;')})" class="w-9 h-9 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 flex items-center justify-center transition" title="Listen">
-                  <i class="fa-solid fa-volume-high"></i>
-                </button>
-              </div>
-              <div class="flex flex-wrap gap-2 mt-3">${posBadges}</div>
-            </div>
-
-            <button
-              id="save-deck-btn"
-              type="button"
-              onclick="saveCurrentLookupToDeck()"
-              class="px-5 py-2.5 rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2 shrink-0 ${alreadySaved ? 'bg-emerald-100 text-emerald-800' : 'bg-brand-600 hover:bg-brand-700 text-white shadow-sm'}"
-            >
-              <i class="fa-solid ${alreadySaved ? 'fa-check' : 'fa-bookmark'}"></i>
-              <span>${alreadySaved ? 'Saved in My Deck' : 'Save to My Deck'}</span>
-            </button>
-          </div>
-
-          <!-- Meanings -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">English Definition</p>
-              <p class="text-sm sm:text-base text-slate-800 mt-1.5 leading-relaxed">${escapeHTML(data.definition)}</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-brand-50/70 border border-brand-100">
-              <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Vietnamese Meaning</p>
-              <p class="text-base sm:text-lg font-bold text-slate-900 mt-1.5">${escapeHTML(data.vietnameseMeaning)}</p>
-            </div>
-          </div>
-
-          <!-- Examples -->
+      resultEl.innerHTML = `
+        <div class="word-header">
           <div>
-            <h4 class="text-sm font-bold text-slate-900 mb-2.5 flex items-center gap-2">
-              <i class="fa-solid fa-quote-left text-brand-500"></i> Example Sentences
-            </h4>
-            <ul class="space-y-2.5">${examplesHTML}</ul>
-          </div>
-
-          <!-- Collocations & Phrasal Verbs -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-            <div>
-              <h4 class="text-sm font-bold text-slate-900 mb-2">Common Collocations</h4>
-              <div class="flex flex-wrap gap-2">${collocationsHTML}</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="word-title">${escapeHtml(info.word)}</span>
+              <button class="btn btn-outline btn-sm" onclick="speakText('${escapeAttr(info.word)}')">🔊 Listen</button>
             </div>
-            <div>
-              <h4 class="text-sm font-bold text-slate-900 mb-2">Related Phrasal Verbs</h4>
-              <div class="flex flex-wrap gap-2">${phrasalHTML}</div>
+            <div class="meta-tags">
+              <span class="tag tag-gray">${escapeHtml(info.ipa || '')}</span>
+              <span class="tag">${escapeHtml(info.partOfSpeech || '')}</span>
+              ${info.cefrLevel ? `<span class="tag">${escapeHtml(info.cefrLevel)}</span>` : ''}
             </div>
           </div>
+          <button class="btn btn-primary btn-sm" id="saveCardBtn" onclick="saveCurrentWordToDeck()">+ Save to Flashcards</button>
+        </div>
 
-          <!-- External Dictionary Quick Links -->
-          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
-            <span class="text-xs font-semibold text-slate-400 mr-1">Verify in official dictionaries:</span>
-            <a href="https://www.oxfordlearnersdictionaries.com/definition/english/${slug}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-              Oxford Learner's <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
-            </a>
-            <a href="https://dictionary.cambridge.org/dictionary/english/${slug}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-              Cambridge <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
-            </a>
-            <a href="https://www.ldoceonline.com/dictionary/${slug}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-              Longman <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
-            </a>
+        <div class="vn-box">
+          <div class="vn-label">Vietnamese Meaning</div>
+          <div class="vn-meaning">${escapeHtml(info.vietnameseMeaning || '')}</div>
+        </div>
+
+        <div class="section-label">Definitions & Examples</div>
+        ${defsHtml}
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="mini-box">
+            <div class="section-label" style="margin-top:0;">Word Forms</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">${formsHtml}</div>
+            <div class="section-label">Synonyms</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">${synsHtml}</div>
+          </div>
+          <div class="mini-box">
+            <div class="section-label" style="margin-top:0;">Common Collocations</div>
+            ${collocsHtml}
           </div>
         </div>
       `;
+      resultEl.classList.remove('hidden');
     }
 
-    function saveCurrentLookupToDeck() {
-      if (!currentLookupData) return;
-      saveWordObjectToDeck(currentLookupData);
-      renderLookupResult(currentLookupData);
-    }
-
-    function saveWordObjectToDeck(wordObj) {
-      const exists = vocabDeck.some(item => item.word.toLowerCase() === wordObj.word.toLowerCase());
-      if (exists) {
-        showToast(`"${wordObj.word}" is already in your deck.`, "info");
-        return;
+    function saveCurrentWordToDeck() {
+      if (!lastLookupData) return;
+      const exists = deck.some(item => item.word.toLowerCase() === lastLookupData.word.toLowerCase());
+      if (!exists) {
+        deck.unshift({
+          word: lastLookupData.word,
+          ipa: lastLookupData.ipa || '',
+          partOfSpeech: `${lastLookupData.partOfSpeech || ''} ${lastLookupData.cefrLevel ? '(' + lastLookupData.cefrLevel + ')' : ''}`.trim(),
+          vietnameseMeaning: lastLookupData.vietnameseMeaning || '',
+          definition: lastLookupData.definitions?.[0]?.en || '',
+          example: lastLookupData.definitions?.[0]?.exampleEn || ''
+        });
+        saveDeck();
       }
-      vocabDeck.unshift({
-        id: "word-" + Date.now(),
-        word: wordObj.word,
-        ipa: wordObj.ipa || "",
-        partsOfSpeech: wordObj.partsOfSpeech || ["expression"],
-        definition: wordObj.definition || "",
-        vietnameseMeaning: wordObj.vietnameseMeaning || "",
-        examples: wordObj.examples || [],
-        collocations: wordObj.collocations || [],
-        phrasalVerbs: wordObj.phrasalVerbs || [],
-        status: "review"
-      });
-      saveDeck();
-      showToast(`Saved "${wordObj.word}" to My Deck!`);
-    }
-
-    // =========================================================================
-    // 5. MY DECK & FLASHCARDS
-    // =========================================================================
-    function setDeckMode(mode) {
-      currentDeckMode = mode;
-      const listView = document.getElementById("deck-list-view");
-      const fcView = document.getElementById("deck-flashcard-view");
-      const listBtn = document.getElementById("mode-list-btn");
-      const fcBtn = document.getElementById("mode-flashcard-btn");
-
-      if (mode === "list") {
-        listView.classList.remove("hidden");
-        fcView.classList.add("hidden");
-        listBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition";
-        fcBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition";
-        renderDeckList();
-      } else {
-        listView.classList.add("hidden");
-        fcView.classList.remove("hidden");
-        fcBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition";
-        listBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition";
-        if (flashcardIndex >= vocabDeck.length) flashcardIndex = 0;
-        renderFlashcard();
-      }
-    }
-
-    function setDeckFilter(filter) {
-      currentDeckFilter = filter;
-      document.querySelectorAll(".deck-filter-btn").forEach(btn => {
-        const active = btn.dataset.deckFilter === filter;
-        btn.className = active
-          ? "deck-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white"
-          : "deck-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200";
-      });
-      renderDeckList();
-    }
-
-    function renderDeckList() {
-      const container = document.getElementById("deck-items-container");
-      const query = (document.getElementById("deck-search")?.value || "").toLowerCase().trim();
-
-      const filtered = vocabDeck.filter(item => {
-        const matchesFilter = currentDeckFilter === "all" || item.status === currentDeckFilter;
-        const matchesQuery = !query ||
-          item.word.toLowerCase().includes(query) ||
-          item.vietnameseMeaning.toLowerCase().includes(query) ||
-          item.definition.toLowerCase().includes(query);
-        return matchesFilter && matchesQuery;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
-            No vocabulary words match your filter. Look up new words in the Smart Dictionary to add them!
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filtered.map(item => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-3 hover:border-brand-200 transition">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="text-lg font-bold text-slate-900">${escapeHTML(item.word)}</h3>
-                  <button onclick="speakText(${JSON.stringify(item.word).replace(/"/g, '&quot;')})" class="text-slate-400 hover:text-brand-600 text-xs p-1" title="Listen">
-                    <i class="fa-solid fa-volume-high"></i>
-                  </button>
-                </div>
-                <p class="text-xs font-mono text-slate-400">${escapeHTML(item.ipa || "")} • ${(item.partsOfSpeech || []).join(", ")}</p>
-              </div>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${item.status === 'mastered' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
-                ${item.status === 'mastered' ? 'Mastered' : 'Need Review'}
-              </span>
-            </div>
-            <p class="text-sm font-semibold text-brand-700 mt-2.5">${escapeHTML(item.vietnameseMeaning)}</p>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHTML(item.definition)}</p>
-          </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-            <button onclick="toggleWordStatus('${item.id}')" class="text-xs font-semibold text-slate-600 hover:text-brand-600 transition">
-              <i class="fa-solid fa-arrows-rotate mr-1"></i>Mark as ${item.status === 'mastered' ? 'Need Review' : 'Mastered'}
-            </button>
-            <button onclick="deleteWord('${item.id}')" class="text-xs font-semibold text-rose-500 hover:text-rose-700 transition">
-              <i class="fa-solid fa-trash-can mr-1"></i>Delete
-            </button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function toggleWordStatus(id) {
-      const item = vocabDeck.find(w => w.id === id);
-      if (!item) return;
-      item.status = item.status === "mastered" ? "review" : "mastered";
-      saveDeck();
-      renderDeckList();
-    }
-
-    function deleteWord(id) {
-      vocabDeck = vocabDeck.filter(w => w.id !== id);
-      saveDeck();
-      renderDeckList();
-      showToast("Word removed from deck.", "info");
-    }
-
-    function renderFlashcard() {
-      if (vocabDeck.length === 0) return;
-      if (flashcardIndex >= vocabDeck.length) flashcardIndex = 0;
-      const card = vocabDeck[flashcardIndex];
-
-      isFlipped = false;
-      document.getElementById("flashcard-inner").classList.remove("flipped");
-      document.getElementById("fc-progress").textContent = `Card ${flashcardIndex + 1} of ${vocabDeck.length}`;
-      document.getElementById("fc-front-word").textContent = card.word;
-      document.getElementById("fc-front-ipa").textContent = card.ipa || "";
-
-      const badge = document.getElementById("fc-status-badge");
-      badge.textContent = card.status === "mastered" ? "Mastered" : "Need Review";
-      badge.className = `absolute top-5 right-5 text-xs font-semibold px-2.5 py-1 rounded-full ${
-        card.status === "mastered" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"
-      }`;
-
-      document.getElementById("fc-back-pos").textContent = (card.partsOfSpeech || ["word"]).join(" / ");
-      document.getElementById("fc-back-vn").textContent = card.vietnameseMeaning;
-      document.getElementById("fc-back-def").textContent = card.definition;
-      document.getElementById("fc-back-example").textContent = card.examples?.[0]?.en || "No example sentence.";
-    }
-
-    function flipFlashcard() {
-      isFlipped = !isFlipped;
-      document.getElementById("flashcard-inner").classList.toggle("flipped", isFlipped);
-    }
-
-    function speakCurrentFlashcard() {
-      if (vocabDeck[flashcardIndex]) speakText(vocabDeck[flashcardIndex].word);
-    }
-
-    function nextFlashcard() {
-      if (vocabDeck.length === 0) return;
-      flashcardIndex = (flashcardIndex + 1) % vocabDeck.length;
-      renderFlashcard();
-    }
-
-    function prevFlashcard() {
-      if (vocabDeck.length === 0) return;
-      flashcardIndex = (flashcardIndex - 1 + vocabDeck.length) % vocabDeck.length;
-      renderFlashcard();
-    }
-
-    function shuffleFlashcards() {
-      for (let i = vocabDeck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [vocabDeck[i], vocabDeck[j]] = [vocabDeck[j], vocabDeck[i]];
-      }
-      flashcardIndex = 0;
-      renderFlashcard();
-      showToast("Flashcards shuffled!", "info");
-    }
-
-    function markFlashcardStatus(status) {
-      if (!vocabDeck[flashcardIndex]) return;
-      vocabDeck[flashcardIndex].status = status;
-      saveDeck();
-      renderFlashcard();
-      showToast(status === "mastered" ? "Marked as Mastered!" : "Marked for Review", "info");
-    }
-
-    // =========================================================================
-    // 6. VOCABULARY QUIZ
-    // =========================================================================
-    let quizState = { questions: [], currentIndex: 0, score: 0, answered: false };
-
-    function startVocabQuiz() {
-      const pool = vocabDeck.length >= 4 ? [...vocabDeck] : [...STARTER_WORDS];
-      const mode = document.getElementById("quiz-type-select").value;
-      const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, Math.min(8, pool.length));
-
-      const questions = shuffled.map(target => {
-        const qType = mode === "mixed" ? (Math.random() > 0.5 ? "en-vn" : "def-word") : mode;
-        const distractors = pool
-          .filter(w => w.word !== target.word)
-          .sort(() => Math.random() - 0.5)
-          .slice(0, 3);
-
-        if (qType === "en-vn") {
-          const options = [target.vietnameseMeaning, ...distractors.map(d => d.vietnameseMeaning)].sort(() => Math.random() - 0.5);
-          return {
-            promptLabel: "Choose the Vietnamese meaning for:",
-            promptMain: target.word,
-            ipa: target.ipa,
-            options,
-            correctAnswer: target.vietnameseMeaning,
-            explanation: `"${target.word}" (${(target.partsOfSpeech || []).join(", ")}) means "${target.vietnameseMeaning}". ${target.definition}`
-          };
-        } else {
-          const options = [target.word, ...distractors.map(d => d.word)].sort(() => Math.random() - 0.5);
-          return {
-            promptLabel: "Which English word matches this definition?",
-            promptMain: target.definition,
-            ipa: "",
-            options,
-            correctAnswer: target.word,
-            explanation: `"${target.word}" = ${target.vietnameseMeaning}.`
-          };
-        }
-      });
-
-      quizState = { questions, currentIndex: 0, score: 0, answered: false };
-      renderQuizQuestion();
-    }
-
-    function renderQuizQuestion() {
-      const container = document.getElementById("quiz-container");
-      const { questions, currentIndex, score } = quizState;
-
-      if (currentIndex >= questions.length) {
-        const pct = Math.round((score / questions.length) * 100);
-        container.innerHTML = `
-          <div class="text-center py-6 space-y-4">
-            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl">
-              <i class="fa-solid fa-trophy"></i>
-            </div>
-            <h3 class="text-2xl font-extrabold text-slate-900">Quiz Complete!</h3>
-            <p class="text-base text-slate-600">You scored <strong class="text-brand-600">${score} / ${questions.length}</strong> (${pct}%).</p>
-            <button onclick="startVocabQuiz()" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition">
-              Play Again
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      const q = questions[currentIndex];
-      container.innerHTML = `
-        <div class="space-y-5">
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
-            <span>Question ${currentIndex + 1} of ${questions.length}</span>
-            <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">Score: ${score}</span>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">${escapeHTML(q.promptLabel)}</p>
-            <p class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">${escapeHTML(q.promptMain)}</p>
-            ${q.ipa ? `<p class="text-xs font-mono text-slate-500 mt-1">${escapeHTML(q.ipa)}</p>` : ""}
-          </div>
-
-          <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            ${q.options.map((opt, idx) => `
-              <button
-                type="button"
-                onclick="selectQuizOption(${idx})"
-                class="quiz-opt-btn text-left p-4 rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/40 font-medium text-sm text-slate-800 transition"
-              >
-                <span class="inline-block w-6 h-6 rounded-md bg-slate-100 text-slate-600 text-xs font-bold text-center leading-6 mr-2">${String.fromCharCode(65 + idx)}</span>
-                ${escapeHTML(opt)}
-              </button>
-            `).join("")}
-          </div>
-
-          <div id="quiz-feedback" class="hidden p-4 rounded-xl text-sm"></div>
-
-          <div id="quiz-next-wrap" class="hidden flex justify-end">
-            <button onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">
-              Next Question <i class="fa-solid fa-arrow-right ml-1.5"></i>
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function selectQuizOption(idx) {
-      if (quizState.answered) return;
-      quizState.answered = true;
-
-      const q = quizState.questions[quizState.currentIndex];
-      const chosen = q.options[idx];
-      const isCorrect = chosen === q.correctAnswer;
-      if (isCorrect) quizState.score++;
-
-      const buttons = document.querySelectorAll(".quiz-opt-btn");
-      buttons.forEach((btn, i) => {
+      const btn = document.getElementById('saveCardBtn');
+      if (btn) {
+        btn.textContent = '✓ Saved in Deck';
         btn.disabled = true;
-        if (q.options[i] === q.correctAnswer) {
-          btn.className = "quiz-opt-btn text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-semibold text-sm text-emerald-900";
-        } else if (i === idx && !isCorrect) {
-          btn.className = "quiz-opt-btn text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 font-semibold text-sm text-rose-900";
-        } else {
-          btn.className = "quiz-opt-btn text-left p-4 rounded-xl border border-slate-200 opacity-50 text-sm text-slate-600";
-        }
-      });
-
-      const fb = document.getElementById("quiz-feedback");
-      fb.className = `p-4 rounded-xl text-sm ${isCorrect ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}`;
-      fb.innerHTML = `<strong>${isCorrect ? 'Correct!' : 'Not quite.'}</strong> ${escapeHTML(q.explanation)}`;
-      fb.classList.remove("hidden");
-      document.getElementById("quiz-next-wrap").classList.remove("hidden");
-    }
-
-    function nextQuizQuestion() {
-      quizState.currentIndex++;
-      quizState.answered = false;
-      renderQuizQuestion();
-    }
-
-    // =========================================================================
-    // 7. GRAMMAR (A1 TO C1) + AI PRACTICE QUIZ
-    // =========================================================================
-    const GRAMMAR_TOPICS = [
-      {
-        id: "pres-perf-vs-past",
-        level: "A1-A2",
-        cefr: "A2–B1",
-        title: "Present Perfect vs. Past Simple",
-        summary: "When to use 'have done' vs. 'did' for past actions.",
-        rules: [
-          "Use Past Simple for finished actions at a specific past time (yesterday, in 2020, last week).",
-          "Use Present Perfect for life experiences, unfinished time periods, or past actions with a present result."
-        ],
-        viNote: "Quá khứ đơn (Past Simple) dùng khi có mốc thời gian cụ thể đã kết thúc. Hiện tại hoàn thành (Present Perfect) nhấn mạnh kết quả ở hiện tại hoặc trải nghiệm không rõ thời điểm.",
-        examples: [
-          "I visited Da Nang in 2023. (Finished time)",
-          "I have visited Da Nang three times. (Life experience)"
-        ]
-      },
-      {
-        id: "passive-voice",
-        level: "A1-A2",
-        cefr: "A2–B1",
-        title: "Passive Voice",
-        summary: "Focus on the action or receiver rather than the doer.",
-        rules: [
-          "Structure: Subject + be (conjugated) + Past Participle (V3/ed).",
-          "Use 'by + agent' only when the doer is important."
-        ],
-        viNote: "Câu bị động nhấn mạnh đối tượng chịu tác động. Động từ 'to be' chia theo thì của câu chủ động, theo sau luôn là phân từ hai (V3/ed).",
-        examples: [
-          "The report was submitted yesterday.",
-          "English is spoken all over the world."
-        ]
-      },
-      {
-        id: "conditionals",
-        level: "B1-B2",
-        cefr: "B1–B2",
-        title: "Conditionals (0, 1, 2, 3 & Mixed)",
-        summary: "Expressing facts, real possibilities, and hypothetical situations.",
-        rules: [
-          "Type 1 (Real future): If + Present Simple, will + V.",
-          "Type 2 (Unreal present): If + Past Simple, would + V.",
-          "Type 3 (Unreal past): If + Past Perfect, would have + V3.",
-          "Mixed: Past condition + present result (If I had studied harder, I would have a better job now)."
-        ],
-        viNote: "Câu điều kiện hỗn hợp (Mixed Conditional) rất hay xuất hiện ở trình độ B2–C1: giả định quá khứ (loại 3) dẫn đến kết quả ở hiện tại (loại 2).",
-        examples: [
-          "If I were you, I would review flashcards daily.",
-          "If she had left earlier, she wouldn't be stuck in traffic now."
-        ]
-      },
-      {
-        id: "relative-clauses",
-        level: "B1-B2",
-        cefr: "B1–B2",
-        title: "Relative Clauses (Defining & Non-defining)",
-        summary: "Connecting ideas smoothly with who, which, that, whose, where.",
-        rules: [
-          "Defining clauses give essential information (no commas; 'that' allowed).",
-          "Non-defining clauses add extra information (use commas; never use 'that')."
-        ],
-        viNote: "Mệnh đề quan hệ không xác định (có dấu phẩy) không được dùng 'that' và không được lược bỏ đại từ quan hệ.",
-        examples: [
-          "The app that I use every day helps me remember vocabulary.",
-          "My teacher, who has taught for 15 years, recommended Oxford Dictionary."
-        ]
-      },
-      {
-        id: "inversion",
-        level: "C1",
-        cefr: "C1",
-        title: "Negative & Restrictive Inversion",
-        summary: "Formal emphasis by flipping auxiliary verb and subject.",
-        rules: [
-          "Place negative/restrictive adverbs at the start: Never, Rarely, Seldom, Not only, Little, Hardly... when.",
-          "Invert the auxiliary verb and subject: Never have I seen... / Not only did she..."
-        ],
-        viNote: "Đảo ngữ (Inversion) giúp câu văn học thuật và trang trọng hơn (rất ăn điểm trong IELTS Writing/Speaking C1). Nhớ mượn trợ động từ (do/does/did/have/had) đặt trước chủ ngữ.",
-        examples: [
-          "Rarely have I encountered such a clear explanation.",
-          "Not only did he pass the exam, but he also got the highest score."
-        ]
-      },
-      {
-        id: "cleft-sentences",
-        level: "C1",
-        cefr: "B2–C1",
-        title: "Cleft Sentences (It-cleft & What-cleft)",
-        summary: "Highlighting a specific part of a sentence for emphasis.",
-        rules: [
-          "It-cleft: It is/was + [emphasized part] + that/who + ...",
-          "What-cleft: What + subject + verb + is/was + [emphasized part]."
-        ],
-        viNote: "Câu chẻ dùng để nhấn mạnh đúng thông tin bạn muốn người nghe chú ý. Ví dụ: 'Chính sự kiên trì mới tạo nên khác biệt'.",
-        examples: [
-          "It is consistent daily practice that builds fluency.",
-          "What I need most right now is a good vocabulary app."
-        ]
-      },
-      {
-        id: "participle-clauses",
-        level: "C1",
-        cefr: "C1",
-        title: "Participle Clauses",
-        summary: "Making complex sentences concise using V-ing, V3, or Having + V3.",
-        rules: [
-          "Present participle (V-ing): active meaning / simultaneous actions.",
-          "Past participle (V3): passive meaning.",
-          "Perfect participle (Having + V3): one action completed before another."
-        ],
-        viNote: "Mệnh đề phân từ rút gọn câu ghép khi hai vế có cùng chủ ngữ. Dùng 'Having + V3' để nhấn mạnh hành động xảy ra trước.",
-        examples: [
-          "Having finished her homework, she reviewed 10 flashcards.",
-          "Built in 1920, the library is still open to students."
-        ]
-      },
-      {
-        id: "subjunctive",
-        level: "C1",
-        cefr: "C1",
-        title: "The Subjunctive Mood",
-        summary: "Formal structures for recommendations, demands, and urgency.",
-        rules: [
-          "After verbs like suggest, recommend, insist, demand, or adjectives like essential, vital, crucial + that + S + base verb (bare infinitive).",
-          "Use 'not + base verb' for negatives (no 'don't/doesn't')."
-        ],
-        viNote: "Thức giả định dùng động từ nguyên mẫu không 'to' cho mọi ngôi (kể cả he/she/it) và dùng 'be' thay vì 'is/are'.",
-        examples: [
-          "The professor recommended that every student keep a vocabulary notebook.",
-          "It is essential that he be informed immediately."
-        ]
-      }
-    ];
-
-    let currentGrammarLevel = "all";
-
-    function filterGrammar(level) {
-      currentGrammarLevel = level;
-      document.querySelectorAll(".grammar-filter-btn").forEach(btn => {
-        const active = btn.dataset.grammarLevel === level;
-        btn.className = active
-          ? "grammar-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white"
-          : "grammar-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50";
-      });
-      renderGrammarGrid();
-    }
-
-    function renderGrammarGrid() {
-      const grid = document.getElementById("grammar-grid");
-      const list = currentGrammarLevel === "all"
-        ? GRAMMAR_TOPICS
-        : GRAMMAR_TOPICS.filter(t => t.level === currentGrammarLevel);
-
-      grid.innerHTML = list.map(t => `
-        <button onclick="openGrammarTopic('${t.id}')" class="text-left bg-white rounded-2xl border border-slate-200 hover:border-brand-400 hover:shadow-md p-5 transition flex flex-col justify-between gap-3">
-          <div>
-            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700">${escapeHTML(t.cefr)}</span>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-2">${escapeHTML(t.title)}</h3>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1">${escapeHTML(t.summary)}</p>
-          </div>
-          <span class="text-xs font-semibold text-brand-600">Study & Practice <i class="fa-solid fa-arrow-right ml-1"></i></span>
-        </button>
-      `).join("");
-    }
-
-    function openGrammarTopic(id) {
-      const topic = GRAMMAR_TOPICS.find(t => t.id === id);
-      if (!topic) return;
-
-      const detail = document.getElementById("grammar-detail");
-      detail.classList.remove("hidden");
-      detail.innerHTML = `
-        <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
-          <div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">${escapeHTML(topic.cefr)}</span>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">${escapeHTML(topic.title)}</h3>
-          </div>
-          <button onclick="document.getElementById('grammar-detail').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 p-1">
-            <i class="fa-solid fa-xmark text-lg"></i>
-          </button>
-        </div>
-
-        <div class="space-y-4">
-          <div>
-            <h4 class="text-sm font-bold text-slate-900 mb-2">Key Rules</h4>
-            <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
-              ${topic.rules.map(r => `<li>${escapeHTML(r)}</li>`).join("")}
-            </ul>
-          </div>
-
-          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200/70">
-            <p class="text-xs font-bold uppercase tracking-wider text-amber-800">Vietnamese Explanation Note</p>
-            <p class="text-sm text-amber-950 mt-1 leading-relaxed">${escapeHTML(topic.viNote)}</p>
-          </div>
-
-          <div>
-            <h4 class="text-sm font-bold text-slate-900 mb-2">Examples</h4>
-            <ul class="space-y-2">
-              ${topic.examples.map(ex => `<li class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-sm text-slate-800 italic">"${escapeHTML(ex)}"</li>`).join("")}
-            </ul>
-          </div>
-        </div>
-
-        <div class="pt-4 border-t border-slate-100">
-          <button id="gen-grammar-quiz-btn" onclick="generateGrammarQuiz('${topic.id}')" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
-            <i class="fa-solid fa-sparkles mr-1.5"></i>Generate Practice Quiz (AI)
-          </button>
-          <div id="grammar-quiz-area" class="mt-5"></div>
-        </div>
-      `;
-      detail.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    const GRAMMAR_QUIZ_SCHEMA = {
-      type: "OBJECT",
-      properties: {
-        questions: {
-          type: "ARRAY",
-          items: {
-            type: "OBJECT",
-            properties: {
-              question: { type: "STRING" },
-              options: { type: "ARRAY", items: { type: "STRING" } },
-              correctIndex: { type: "INTEGER" },
-              explanation: { type: "STRING" }
-            },
-            required: ["question", "options", "correctIndex", "explanation"]
-          }
-        }
-      },
-      required: ["questions"]
-    };
-
-    async function generateGrammarQuiz(topicId) {
-      const topic = GRAMMAR_TOPICS.find(t => t.id === topicId);
-      if (!topic) return;
-      const area = document.getElementById("grammar-quiz-area");
-      const btn = document.getElementById("gen-grammar-quiz-btn");
-
-      btn.disabled = true;
-      area.innerHTML = `
-        <div class="p-5 rounded-xl bg-slate-50 text-center text-sm text-slate-600">
-          <span class="inline-block w-5 h-5 border-2 border-brand-200 border-t-brand-600 rounded-full animate-spin align-middle mr-2"></span>
-          Generating 4 practice questions for <strong>${escapeHTML(topic.title)}</strong>...
-        </div>
-      `;
-
-      try {
-        const data = await callGeminiJSON(
-          `Create 4 multiple-choice English grammar practice questions for the topic "${topic.title}" (CEFR ${topic.cefr}). Each question must have 4 options, a 0-based correctIndex, and a concise explanation (English + brief Vietnamese tip).`,
-          GRAMMAR_QUIZ_SCHEMA,
-          "You are an experienced English grammar teacher for Vietnamese learners."
-        );
-
-        area.innerHTML = (data.questions || []).map((q, qIdx) => `
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 mb-3 space-y-3" id="gq-${qIdx}">
-            <p class="text-sm font-bold text-slate-900">${qIdx + 1}. ${escapeHTML(q.question)}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${q.options.map((opt, oIdx) => `
-                <button type="button" onclick="checkGrammarAnswer(${qIdx}, ${oIdx}, ${q.correctIndex}, ${JSON.stringify(q.explanation).replace(/"/g, '&quot;')})"
-                  class="gq-opt-${qIdx} text-left px-3.5 py-2.5 rounded-lg bg-white border border-slate-200 hover:border-brand-400 text-xs sm:text-sm font-medium text-slate-800 transition">
-                  ${escapeHTML(opt)}
-                </button>
-              `).join("")}
-            </div>
-            <div id="gq-fb-${qIdx}" class="hidden text-xs p-3 rounded-lg"></div>
-          </div>
-        `).join("");
-      } catch (err) {
-        area.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 text-rose-700 text-sm">Could not generate practice quiz right now. Please try again.</div>`;
-      } finally {
-        btn.disabled = false;
       }
     }
 
-    function checkGrammarAnswer(qIdx, chosenIdx, correctIdx, explanation) {
-      const btns = document.querySelectorAll(`.gq-opt-${qIdx}`);
-      btns.forEach((b, i) => {
-        b.disabled = true;
-        if (i === correctIdx) {
-          b.className = `gq-opt-${qIdx} text-left px-3.5 py-2.5 rounded-lg bg-emerald-50 border-2 border-emerald-500 text-xs sm:text-sm font-semibold text-emerald-900`;
-        } else if (i === chosenIdx) {
-          b.className = `gq-opt-${qIdx} text-left px-3.5 py-2.5 rounded-lg bg-rose-50 border-2 border-rose-500 text-xs sm:text-sm font-semibold text-rose-900`;
-        }
-      });
-      const fb = document.getElementById(`gq-fb-${qIdx}`);
-      const ok = chosenIdx === correctIdx;
-      fb.className = `text-xs p-3 rounded-lg ${ok ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`;
-      fb.innerHTML = `<strong>${ok ? 'Correct!' : 'Incorrect.'}</strong> ${escapeHTML(explanation)}`;
-      fb.classList.remove("hidden");
+    function saveDeck() {
+      localStorage.setItem(STORAGE_KEY_DECK, JSON.stringify(deck));
+      document.getElementById('deckCount').textContent = deck.length;
     }
 
-    // =========================================================================
-    // 8. PHRASAL VERBS & COLLOCATIONS LIBRARY + AI LOOKUP
-    // =========================================================================
-    const CURATED_EXPRESSIONS = [
-      { type: "phrasal", phrase: "carry out", en: "To do and complete a task, research, or plan.", vi: "tiến hành, thực hiện", example: "Scientists carried out an experiment to test the theory." },
-      { type: "phrasal", phrase: "put off", en: "To delay or postpone something to a later time.", vi: "trì hoãn, hoãn lại", example: "Don't put off studying until the night before the exam." },
-      { type: "phrasal", phrase: "come across", en: "To find or meet someone or something by chance.", vi: "tình cờ gặp, bắt gặp", example: "I came across a great new word while reading the news." },
-      { type: "phrasal", phrase: "figure out", en: "To understand or solve something after thinking about it.", vi: "tìm ra, hiểu ra, giải quyết được", example: "It took me a while to figure out how to use inversion." },
-      { type: "phrasal", phrase: "put up with", en: "To accept or tolerate an unpleasant situation or person.", vi: "chịu đựng", example: "I can't put up with the noise from the construction site anymore." },
-      { type: "phrasal", phrase: "run out of", en: "To use all of something so that none is left.", vi: "hết, cạn kiệt", example: "We ran out of time before finishing the last question." },
-      { type: "collocation", phrase: "make a decision", en: "To choose something after thinking carefully.", vi: "đưa ra quyết định", example: "You need to make a decision about your major soon." },
-      { type: "collocation", phrase: "heavy rain", en: "Very strong, intense rainfall.", vi: "mưa to, mưa nặng hạt", example: "Heavy rain caused severe flooding in the city center." },
-      { type: "collocation", phrase: "take into account", en: "To consider a particular fact when making a decision.", vi: "xem xét, tính đến", example: "Teachers take effort into account when grading projects." },
-      { type: "collocation", phrase: "meet a deadline", en: "To finish a piece of work by the required time.", vi: "hoàn thành đúng hạn", example: "Good time management helps you meet every deadline." },
-      { type: "collocation", phrase: "strongly recommend", en: "To advise someone very enthusiastically to do something.", vi: "rất khuyến khích, đề xuất mạnh mẽ", example: "I strongly recommend reviewing flashcards before bed." },
-      { type: "collocation", phrase: "play a vital role", en: "To be extremely important in a situation or process.", vi: "đóng vai trò thiết yếu", example: "Collocations play a vital role in sounding natural in English." }
-    ];
+    function renderDeck() {
+      document.getElementById('deckCount').textContent = deck.length;
+      if (!deck.length) {
+        document.getElementById('fcFront').textContent = 'No cards yet';
+        document.getElementById('fcMeta').innerHTML = '';
+        document.getElementById('fcBack').classList.add('hidden');
+        document.getElementById('deckList').innerHTML = '<p style="color:var(--muted)">Search a word and click "+ Save to Flashcards" to add it here.</p>';
+        return;
+      }
+      if (currentCardIndex >= deck.length) currentCardIndex = 0;
+      const card = deck[currentCardIndex];
+      document.getElementById('fcFront').textContent = card.word;
+      document.getElementById('fcMeta').innerHTML = `
+        <span class="tag tag-gray">${escapeHtml(card.ipa)}</span>
+        <span class="tag">${escapeHtml(card.partOfSpeech)}</span>
+        <span class="tag tag-gray">${currentCardIndex + 1} / ${deck.length}</span>
+      `;
+      const backEl = document.getElementById('fcBack');
+      backEl.innerHTML = `
+        <div style="font-size:19px;font-weight:700;color:var(--primary);margin-bottom:8px;">${escapeHtml(card.vietnameseMeaning)}</div>
+        <div style="font-size:14px;color:#334155;margin-bottom:8px;">${escapeHtml(card.definition)}</div>
+        ${card.example ? `<div style="font-size:13px;font-style:italic;color:var(--muted);">"${escapeHtml(card.example)}"</div>` : ''}
+      `;
+      backEl.classList.toggle('hidden', !isFlipped);
 
-    let currentExprFilter = "all";
-
-    function setExprFilter(filter) {
-      currentExprFilter = filter;
-      document.querySelectorAll(".expr-filter-btn").forEach(btn => {
-        const active = btn.dataset.exprFilter === filter;
-        btn.className = active
-          ? "expr-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white"
-          : "expr-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600";
-      });
-      renderExpressions();
-    }
-
-    function renderExpressions() {
-      const grid = document.getElementById("expr-library-grid");
-      const query = (document.getElementById("expr-search")?.value || "").toLowerCase().trim();
-
-      const filtered = CURATED_EXPRESSIONS.filter(item => {
-        const matchesType = currentExprFilter === "all" || item.type === currentExprFilter;
-        const matchesQ = !query ||
-          item.phrase.toLowerCase().includes(query) ||
-          item.en.toLowerCase().includes(query) ||
-          item.vi.toLowerCase().includes(query);
-        return matchesType && matchesQ;
-      });
-
-      grid.innerHTML = filtered.map((item, idx) => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-3">
+      document.getElementById('deckList').innerHTML = deck.map((item, idx) => `
+        <div class="deck-item">
           <div>
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <h3 class="text-base font-bold text-slate-900">${escapeHTML(item.phrase)}</h3>
-                <button onclick="speakText(${JSON.stringify(item.phrase).replace(/"/g, '&quot;')})" class="text-slate-400 hover:text-brand-600 text-xs p-1">
-                  <i class="fa-solid fa-volume-high"></i>
-                </button>
-              </div>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${item.type === 'phrasal' ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700'}">
-                ${item.type === 'phrasal' ? 'Phrasal Verb' : 'Collocation'}
-              </span>
-            </div>
-            <p class="text-sm font-semibold text-brand-700 mt-2">${escapeHTML(item.vi)}</p>
-            <p class="text-xs text-slate-600 mt-1">${escapeHTML(item.en)}</p>
-            <p class="text-xs text-slate-500 italic mt-2 bg-slate-50 p-2.5 rounded-xl">"${escapeHTML(item.example)}"</p>
+            <strong>${escapeHtml(item.word)}</strong> <span style="color:var(--muted);font-size:13px;">${escapeHtml(item.ipa)}</span>
+            <div style="font-size:14px;color:#334155;">${escapeHtml(item.vietnameseMeaning)}</div>
           </div>
-          <div class="pt-2 flex justify-end">
-            <button onclick="saveCuratedExpr(${idx})" class="text-xs font-semibold text-brand-600 hover:text-brand-800">
-              <i class="fa-solid fa-bookmark mr-1"></i>Save to Flashcards
-            </button>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="speakText('${escapeAttr(item.word)}')">🔊</button>
+            <button class="btn btn-outline btn-sm" onclick="deleteCard(${idx})">✕</button>
           </div>
         </div>
-      `).join("");
+      `).join('');
     }
 
-    function saveCuratedExpr(idx) {
-      const query = (document.getElementById("expr-search")?.value || "").toLowerCase().trim();
-      const filtered = CURATED_EXPRESSIONS.filter(item => {
-        const matchesType = currentExprFilter === "all" || item.type === currentExprFilter;
-        const matchesQ = !query || item.phrase.toLowerCase().includes(query) || item.en.toLowerCase().includes(query) || item.vi.toLowerCase().includes(query);
-        return matchesType && matchesQ;
-      });
-      const item = filtered[idx];
-      if (!item) return;
-      saveWordObjectToDeck({
-        word: item.phrase,
-        ipa: "",
-        partsOfSpeech: [item.type === "phrasal" ? "phrasal verb" : "collocation"],
-        definition: item.en,
-        vietnameseMeaning: item.vi,
-        examples: [{ en: item.example, vi: "" }],
-        collocations: [],
-        phrasalVerbs: []
-      });
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById('fcBack').classList.toggle('hidden', !isFlipped);
+    }
+    function nextCard() {
+      if (!deck.length) return;
+      currentCardIndex = (currentCardIndex + 1) % deck.length;
+      isFlipped = false;
+      renderDeck();
+    }
+    function prevCard() {
+      if (!deck.length) return;
+      currentCardIndex = (currentCardIndex - 1 + deck.length) % deck.length;
+      isFlipped = false;
+      renderDeck();
+    }
+    function deleteCard(idx) {
+      deck.splice(idx, 1);
+      saveDeck();
+      renderDeck();
     }
 
-    let lastExprAIData = null;
-    document.getElementById("expr-ai-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const query = document.getElementById("expr-ai-input").value.trim();
-      if (!query) return;
+    function exportDeck() {
+      const code = JSON.stringify(deck);
+      navigator.clipboard?.writeText(code);
+      alert('Đã sao chép dữ liệu Flashcards vào bộ nhớ tạm! Bạn có thể dán sang máy khác bằng nút Import Backup.');
+    }
 
-      const loading = document.getElementById("expr-ai-loading");
-      const resultBox = document.getElementById("expr-ai-result");
-      const btn = document.getElementById("expr-ai-btn");
-
-      loading.classList.remove("hidden");
-      resultBox.classList.add("hidden");
-      btn.disabled = true;
-
+    function importDeck() {
+      const raw = prompt('Dán chuỗi dữ liệu Backup Flashcards vào đây:');
+      if (!raw) return;
       try {
-        const data = await callGeminiJSON(
-          `Explain the English phrasal verb or collocation "${query}" for a Vietnamese learner. Provide clear English definition, accurate Vietnamese meaning, 2 example sentences with Vietnamese translations, and related collocations/phrasal verbs.`,
-          DICTIONARY_SCHEMA,
-          "You are an English-Vietnamese language tutor specializing in phrasal verbs and natural collocations."
-        );
-        lastExprAIData = data;
-        resultBox.innerHTML = `
-          <div class="p-4 rounded-2xl bg-brand-50/60 border border-brand-200 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <span class="text-lg font-extrabold text-slate-900">${escapeHTML(data.word)}</span>
-                <span class="ml-2 text-xs font-mono text-slate-500">${escapeHTML(data.ipa || "")}</span>
-              </div>
-              <button type="button" onclick="saveWordObjectToDeck(lastExprAIData)" class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">
-                <i class="fa-solid fa-bookmark mr-1"></i>Save to Flashcards
-              </button>
-            </div>
-            <p class="text-sm font-bold text-brand-700">${escapeHTML(data.vietnameseMeaning)}</p>
-            <p class="text-xs sm:text-sm text-slate-700">${escapeHTML(data.definition)}</p>
-            ${(data.examples || []).map(ex => `<p class="text-xs text-slate-600 bg-white/80 p-2.5 rounded-xl"><strong>Ex:</strong> ${escapeHTML(ex.en)} <br><span class="text-slate-400">${escapeHTML(ex.vi)}</span></p>`).join("")}
-          </div>
-        `;
-        resultBox.classList.remove("hidden");
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          deck = parsed;
+          saveDeck();
+          renderDeck();
+          alert('Khôi phục thành công ' + deck.length + ' thẻ từ vựng!');
+        }
       } catch {
-        showToast("Could not look up that expression. Please try again.", "error");
-      } finally {
-        loading.classList.add("hidden");
-        btn.disabled = false;
+        alert('Dữ liệu không hợp lệ.');
       }
-    });
+    }
 
-    // =========================================================================
-    // 9. INITIALIZE APP
-    // =========================================================================
-    window.addEventListener("DOMContentLoaded", () => {
-      loadDeck();
-      renderGrammarGrid();
-      renderExpressions();
-      switchTab("dictionary");
-    });
+    function generateQuiz() {
+      const area = document.getElementById('quizArea');
+      if (deck.length < 2) {
+        area.innerHTML = '<p style="color:var(--muted)">Hãy lưu ít nhất 2 từ vào Flashcards để bắt đầu làm Quiz.</p>';
+        return;
+      }
+      const target = deck[Math.floor(Math.random() * deck.length)];
+      const distractors = deck.filter(c => c.word !== target.word).sort(() => 0.5 - Math.random()).slice(0, 3);
+      const options = [target, ...distractors].sort(() => 0.5 - Math.random());
+
+      area.innerHTML = `
+        <div style="font-size:14px;color:var(--muted);margin-bottom:6px;">Chọn nghĩa đúng của từ sau:</div>
+        <div style="font-size:24px;font-weight:700;margin-bottom:16px;">${escapeHtml(target.word)} <span style="font-size:15px;font-weight:400;color:var(--muted);">${escapeHtml(target.ipa)}</span></div>
+        <div id="quizOptions">
+          ${options.map(opt => `
+            <button class="quiz-option" onclick="checkQuizAnswer(this, ${opt.word === target.word}, '${escapeAttr(target.vietnameseMeaning)}')">
+              ${escapeHtml(opt.vietnameseMeaning)}
+            </button>
+          `).join('')}
+        </div>
+        <div id="quizFeedback" style="margin-top:10px;font-weight:600;"></div>
+      `;
+    }
+
+    function checkQuizAnswer(btnEl, isCorrect, correctMeaning) {
+      document.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+      const fb = document.getElementById('quizFeedback');
+      if (isCorrect) {
+        btnEl.classList.add('correct');
+        fb.style.color = 'var(--success)';
+        fb.textContent = '🎉 Chính xác!';
+      } else {
+        btnEl.classList.add('wrong');
+        fb.style.color = 'var(--danger)';
+        fb.textContent = `❌ Chưa đúng. Đáp án là: ${correctMeaning}`;
+      }
+    }
+
+    function renderGrammar(levelFilter = 'ALL') {
+      const levels = ['ALL', 'A1', 'A2', 'B1', 'B2', 'C1'];
+      document.getElementById('grammarFilters').innerHTML = levels.map(lv => `
+        <button class="chip" style="${levelFilter === lv ? 'background:var(--primary);color:#fff;' : ''}" onclick="renderGrammar('${lv}')">${lv}</button>
+      `).join('');
+
+      const list = levelFilter === 'ALL' ? GRAMMAR_DATA : GRAMMAR_DATA.filter(g => g.level === levelFilter);
+      document.getElementById('grammarList').innerHTML = list.map(g => `
+        <div class="grammar-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>${escapeHtml(g.title)}</strong>
+            <span class="tag">${escapeHtml(g.level)}</span>
+          </div>
+          <div class="formula">${escapeHtml(g.formula)}</div>
+          <div style="font-size:14px;color:#334155;">${escapeHtml(g.desc)}</div>
+          <div style="font-size:13px;color:var(--primary);margin-top:6px;">Example: <em>"${escapeHtml(g.example)}"</em></div>
+        </div>
+      `).join('');
+    }
+
+    function renderPhrasal() {
+      document.getElementById('phrasalList').innerHTML = PHRASAL_DATA.map(p => `
+        <div class="grammar-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:16px;">${escapeHtml(p.phrase)}</strong>
+            <span class="tag tag-gray">${escapeHtml(p.type)}</span>
+          </div>
+          <div style="color:var(--primary);font-weight:600;font-size:14px;margin-top:4px;">${escapeHtml(p.meaning)}</div>
+          <div style="font-size:13px;color:#475569;margin-top:6px;">"${escapeHtml(p.example)}"</div>
+        </div>
+      `).join('');
+    }
+
+    async function saveAndTestApiKey() {
+      const rawKey = document.getElementById('apiKeyInput').value.trim();
+      const alertEl = document.getElementById('settingsAlert');
+      const btn = document.getElementById('saveKeyBtn');
+
+      if (!rawKey) {
+        alertEl.className = 'alert alert-danger';
+        alertEl.textContent = 'Vui lòng dán mã API key vào ô trống trước khi lưu.';
+        alertEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Testing...';
+      alertEl.classList.add('hidden');
+
+      try {
+        await callGemini('Return JSON: {"ok": true}', rawKey);
+        localStorage.setItem(STORAGE_KEY_API, rawKey);
+        updateApiStatusUI();
+        alertEl.className = 'alert alert-success';
+        alertEl.textContent = '✅ Kết nối thành công! API Key đã được lưu. Bạn có thể quay lại Smart Dictionary để tra từ.';
+        alertEl.classList.remove('hidden');
+      } catch (err) {
+        alertEl.className = 'alert alert-danger';
+        alertEl.textContent = `❌ Không thể kết nối với key này (${err.message}). Hãy kiểm tra lại xem đã sao chép đủ ký tự chưa.`;
+        alertEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save & Test Key';
+      }
+    }
+
+    function toggleKeyVisibility() {
+      const inp = document.getElementById('apiKeyInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem(STORAGE_KEY_API);
+      updateApiStatusUI();
+      const alertEl = document.getElementById('settingsAlert');
+      alertEl.className = 'alert alert-warning';
+      alertEl.textContent = 'Đã xóa API Key khỏi trình duyệt này.';
+      alertEl.classList.remove('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+    function escapeAttr(str) {
+      return String(str || '').replace(/['"\\]/g, '\\$&');
+    }
+
+    // Init
+    updateApiStatusUI();
+    document.getElementById('deckCount').textContent = deck.length;
+    renderGrammar('ALL');
+    renderPhrasal();
   </script>
 </body>
 </html>
